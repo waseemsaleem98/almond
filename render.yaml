@@ -1,0 +1,18 @@
+# إعداد النشر على Render (Blueprint)
+services:
+  - type: web
+    name: almond-store
+    runtime: node
+    plan: starter # القرص الدائم يتطلب خطة مدفوعة
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/store
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: ADMIN_PASSWORD
+        sync: false # ستطلب منك Render إدخالها عند الإنشاء
+    disk:
+      name: almond-data
+      mountPath: /var/data
+      sizeGB: 1

@@ -1,0 +1,12 @@
+{
+  "name": "almond-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "متجر ألموند — مستلزمات كافيهات ومطاعم",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -3,7 +3,8 @@ services:
   - type: web
     name: almond-store
     runtime: node
-    plan: starter # القرص الدائم يتطلب خطة مدفوعة
+    plan: 0.5c-512mb # 512MB رام — 7$ شهرياً، القرص الدائم يتطلب خطة مدفوعة
+    region: frankfurt # الأقرب لفلسطين، لا يمكن تغييرها لاحقاً
     buildCommand: npm install
     startCommand: node server.js
     healthCheckPath: /api/store

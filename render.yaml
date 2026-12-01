@@ -1,10 +1,8 @@
-# إعداد النشر على Render (Blueprint)
 services:
   - type: web
     name: almond-store
     runtime: node
-    plan: 0.5c-512mb # 512MB رام — 7$ شهرياً، القرص الدائم يتطلب خطة مدفوعة
-    region: frankfurt # الأقرب لفلسطين، لا يمكن تغييرها لاحقاً
+    region: frankfurt
     buildCommand: npm install
     startCommand: node server.js
     healthCheckPath: /api/store
@@ -12,7 +10,7 @@ services:
       - key: DATA_DIR
         value: /var/data
       - key: ADMIN_PASSWORD
-        sync: false # ستطلب منك Render إدخالها عند الإنشاء
+        sync: false
     disk:
       name: almond-data
       mountPath: /var/data
